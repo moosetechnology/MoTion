@@ -23,6 +23,55 @@ Several operators help you write MoTion patterns.
 Literals are written the way they are in Pharo, for example `'A sample text here' asMatcher` or `1 asMatcher`.
 A literal pattern matches exactly its literal value. This is useful for specifying the value that a property of an object must have.
 
+Strings and symbols behave the same: they are compared by their characters, so `'name'` and `#name` match each other.
+If the value is a collection, the literal matches when one of its elements is equal to it.
+Special characters (`.`, `?`, `(`, `*`, ...) have no special meaning:
+
+```Smalltalk
+('param' asMatcher match: 'param') isMatch.        "true"
+('param' asMatcher match: #param) isMatch.         "true"
+('param' asMatcher match: 'param.value') isMatch.  "false"
+('a.b' asMatcher match: 'axb') isMatch.            "false"
+```
+
+### Matching part of a string: `asSubstringMatcher`
+
+To match a string or symbol that **contains** a given text, use `asSubstringMatcher`.
+The comparison is case sensitive, special characters are taken literally, and an empty text never matches.
+If the value is a collection, it matches when one of its strings or symbols contains the text.
+
+```Smalltalk
+ClassA % {
+    #'property' <=> 'param' asSubstringMatcher.
+}
+```
+
+```Smalltalk
+('param' asSubstringMatcher match: 'my.param.value') isMatch.  "true"
+(#ifTrue asSubstringMatcher match: #ifTrue:ifFalse:) isMatch.  "true"
+('Param' asSubstringMatcher match: 'my.param') isMatch.        "false (case sensitive)"
+('' asSubstringMatcher match: 'abc') isMatch.                  "false"
+```
+
+### Regular expressions: `asRegexMatcher`
+
+To match a regular expression, use `asRegexMatcher`.
+The expression is searched **anywhere** in the string or symbol: use `^` and `$` to match the whole value.
+If the value is a collection, every string or symbol in it is searched.
+Each occurrence found gives its own result, with the matched text bound to `#matchedWithRegEx`.
+
+```Smalltalk
+ClassA % {
+    #'property' <=> '^get\w+' asRegexMatcher.
+}
+```
+
+```Smalltalk
+('a.b' asRegexMatcher match: 'axb') isMatch.     "true"
+('^get' asRegexMatcher match: #getName) isMatch.  "true"
+('^get$' asRegexMatcher match: 'getName') isMatch. "false"
+```
+
 ## 2. The `<=>` operator
 
 `<=>` is a generic matcher. It tries to match its left-hand side (lhs) with the pattern on its right-hand side (rhs).
