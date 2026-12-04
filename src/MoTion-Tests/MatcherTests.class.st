@@ -159,7 +159,7 @@ MatcherTests >> testMatcherNumberCollection [
 MatcherTests >> testMatcherStringCollection [
 	
 	| myMatcher |
-	myMatcher := MatcherLiteralString of: 'Hello'.
+	myMatcher := 'Hello' asSubstringMatcher.
 	 
 	self assert: (myMatcher match: {'Hello World'. 'We are trying to'. 'test a collection' }) isMatch.
 	self assert: (myMatcher match: {'Hello'. 'Here we are using only hello'. 'test a collection' }) isMatch.
@@ -181,8 +181,8 @@ MatcherTests >> testMatcherStringFull [
 MatcherTests >> testMatcherStringPartial [
 	
 	| myMatcher |
-	myMatcher := MatcherLiteralString new.
-	myMatcher value: 'Hello.*'.
+	
+	myMatcher := 'Hello' asSubstringMatcher. 
 	 
 	self assert: (myMatcher match: 'Hello World') isMatch.
 	self deny: (myMatcher match: 'Hi Mr.') isMatch 
@@ -192,8 +192,8 @@ MatcherTests >> testMatcherStringPartial [
 MatcherTests >> testMatcherStringRegEx [
 
 	| myMatcher |
-	myMatcher := MatcherLiteralString new.
-	myMatcher value: '\{\{[^}]+\}\}'.
+	
+	myMatcher := '\{\{[^}]+\}\}' asRegexMatcher.
 
 	self assert:
 		(myMatcher match: 'The {{fox}} jumped over the {{dog}}') isMatch.
@@ -204,7 +204,7 @@ MatcherTests >> testMatcherStringRegEx [
 MatcherTests >> testMatcherSymbolCollection [
 	
 	| myMatcher |
-	myMatcher := MatcherLiteralSymbol of: #Hello.
+	myMatcher :=  #Hello asSubstringMatcher.
 	 
 	self assert: (myMatcher match: {#'Hello World'. #'We are trying to'. #'test a collection' . #Symbols }) isMatch.
 	self assert: (myMatcher match: {#'Hello World'. #'We are trying to'. #'test a collection' . #'of many Hello' . #Symbols }) isMatch.
@@ -226,8 +226,7 @@ MatcherTests >> testMatcherSymbolFull [
 MatcherTests >> testMatcherSymbolPartial [
 	
 	| myMatcher |
-	myMatcher := MatcherLiteralSymbol new.
-	myMatcher value: #Hi.
+	myMatcher := #Hi asSubstringMatcher.
 	 
 	self assert: (myMatcher match: #'Hi Mr.') isMatch.
 	self deny: (myMatcher match: 'Bonjour Mr.') isMatch 

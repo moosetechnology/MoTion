@@ -36,6 +36,20 @@ String >> asObjectPath [
 ]
 
 { #category : '*MoTion' }
+String >> asRegexMatcher [
+	"Answer a matcher that searches me, as a regular expression, in a String or Symbol."
+
+	^ MatcherRegex of: self
+]
+
+{ #category : '*MoTion' }
+String >> asSubstringMatcher [
+	"Answer a matcher that matches a String or Symbol containing me (case sensitive)."
+
+	^ MatcherSubstring of: self
+]
+
+{ #category : '*MoTion' }
 String >> higherOrEqualTo: aValue [
 
 	^ self -> (MatcherHigherOrEqualTo matching: aValue)
@@ -45,16 +59,6 @@ String >> higherOrEqualTo: aValue [
 String >> higherThan: aValue [
 
 	^ self -> (MatcherHigherThan matching: aValue)
-]
-
-{ #category : '*MoTion' }
-String >> isValidRegex [
-	
-	"Returns true if self is a valide regex and false if not"
-
-    ^[ self asRegex. true ] 
-        on: Error 
-        do: [ false ]
 ]
 
 { #category : '*MoTion' }

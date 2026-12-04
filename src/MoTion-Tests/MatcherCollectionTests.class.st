@@ -367,7 +367,7 @@ MatcherCollectionTests >> testToCheckDedicatedArgumentsAndReceiver [
 	expression := RBParser parseExpression: 'self ifTrue: [1] ifFalse: 2'.
 	matcher := RBMessageNode % { 
 		           (#'receiver>name' <=> #self).
-		           (#'selector>value' <=> #'ifTrue:ifFalse').
+		           (#'selector>value' <=> #'ifTrue:ifFalse:').
 		           (#arguments <=> { 
 			            (RBBlockNode % { 
 								(#statements <=> RBLiteralNode %% { (#value <=> 1) }) 
